@@ -45,23 +45,13 @@ supabase link --project-ref erlfsougrkzbgonumhoa
 # Apply database migration
 supabase db push
 
-# Deploy all functions
+# Deploy the function
 supabase functions deploy submit-lead-api
-supabase functions deploy create-api-key
-supabase functions deploy list-api-keys
-supabase functions deploy revoke-api-key
 ```
 
 ### 2. Generate an API Key
 
-From the Ofair Pro app settings, or via API:
-
-```bash
-curl -X POST https://erlfsougrkzbgonumhoa.supabase.co/functions/v1/create-api-key \
-  -H "Authorization: Bearer YOUR_AUTH_TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name": "My Integration"}'
-```
+The key-management functions (`create-api-key`, `list-api-keys`, `revoke-api-key`) were deleted from production on 6/12/2026 in the edge-functions cleanup (ofair-bizshare/ofair-supabase#55): no caller and 0 calls in 96 days. `submit-lead-api` stays. To issue or revoke a key, redeploy the function from ofair-supabase `archive/functions/<name>/`, or write the `api_keys` table directly.
 
 ### 3. Submit a Lead
 
@@ -94,10 +84,7 @@ supabase/
 │   │   ├── rateLimiter.ts    # Rate limiting logic
 │   │   ├── requestLogger.ts  # Request logging
 │   │   └── leadSubmission.ts # Lead creation logic
-│   ├── submit-lead-api/      # Main lead submission endpoint
-│   ├── create-api-key/       # Generate new API key
-│   ├── list-api-keys/        # List professional's keys
-│   └── revoke-api-key/       # Revoke an API key
+│   └── submit-lead-api/      # Main lead submission endpoint
 ├── migrations/
 │   └── 001_api_integration_tables.sql
 └── config.toml

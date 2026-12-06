@@ -20,6 +20,8 @@ X-API-Key: ofair_pk_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ### Getting an API Key
 
+> The key-management functions (`create-api-key`, `list-api-keys`, `revoke-api-key`) were deleted from production on 6/12/2026 in the edge-functions cleanup (ofair-bizshare/ofair-supabase#55): no caller and 0 calls in 96 days. `submit-lead-api` stays. To issue or revoke a key, redeploy the function from ofair-supabase `archive/functions/<name>/`, or write the `api_keys` table directly.
+
 API keys can be generated from the Ofair Pro app settings page or via the API:
 
 ```http
@@ -113,6 +115,8 @@ POST /submit-lead-api
 
 ### Create API Key
 
+> Removed from production on 6/12/2026 (ofair-bizshare/ofair-supabase#55). Kept here for reference.
+
 Generate a new API key for your account.
 
 ```http
@@ -151,6 +155,8 @@ POST /create-api-key
 
 ### List API Keys
 
+> Removed from production on 6/12/2026 (ofair-bizshare/ofair-supabase#55). Kept here for reference.
+
 Get all API keys for your account.
 
 ```http
@@ -186,6 +192,8 @@ GET /list-api-keys
 ---
 
 ### Revoke API Key
+
+> Removed from production on 6/12/2026 (ofair-bizshare/ofair-supabase#55). Kept here for reference.
 
 Deactivate an API key.
 
